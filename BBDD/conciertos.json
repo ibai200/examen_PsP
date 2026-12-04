@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "titulo": "Noche de Jazz",
+    "artista": "Cuarteto Azul",
+    "fecha": "2026-12-10T20:00:00",
+    "sala": "Sala A",
+    "precio": 18.5,
+    "cancelado": false,
+    "entradasVendidas": 1
+  },
+  {
+    "id": 2,
+    "titulo": "Electrónica Norte",
+    "artista": "DJ Iker",
+    "fecha": "2026-12-18T22:00:00",
+    "sala": "Sala B",
+    "precio": 22,
+    "cancelado": false,
+    "entradasVendidas": 1
+  },
+  {
+    "id": 3,
+    "titulo": "Festival Suspendido",
+    "artista": "Varios artistas",
+    "fecha": "2026-12-20T18:00:00",
+    "sala": "Recinto Norte",
+    "precio": 35,
+    "cancelado": true,
+    "entradasVendidas": 0
+  }
+]

@@ -1,0 +1,80 @@
+@host = http://localhost:4567
+
+### 1. Listar conciertos (200, 3 resultados)
+GET {{host}}/api/conciertos
+
+### 2. Concierto inexistente (404)
+GET {{host}}/api/conciertos/99
+
+### 3. Crear un concierto (201, id 4, cancelado false, entradasVendidas 0)
+POST {{host}}/api/conciertos
+Content-Type: application/json
+
+{
+  "titulo": "Trío acústico",
+  "artista": "Luna y Sal",
+  "fecha": "2027-01-15T20:30:00",
+  "sala": "Sala C",
+  "precio": 16.5
+}
+
+### 4. Reservar un concierto cancelado (409)
+POST {{host}}/api/reservas
+Content-Type: application/json
+
+{
+  "conciertoId": 3,
+  "espectador": "Miren Arrieta",
+  "fecha": "2026-12-01T10:00:00"
+}
+
+### 5. Reservar un concierto inexistente (404)
+POST {{host}}/api/reservas
+Content-Type: application/json
+
+{
+  "conciertoId": 99,
+  "espectador": "Miren Arrieta",
+  "fecha": "2026-12-01T10:00:00"
+}
+
+### 6. Crear una reserva válida (201, código R002, entradasVendidas del concierto 1 = 2)
+POST {{host}}/api/reservas
+Content-Type: application/json
+
+{
+  "conciertoId": 1,
+  "espectador": "Ane Etxeberria",
+  "fecha": "2026-12-02T11:30:00"
+}
+
+### 7. Repetir reserva activa del mismo espectador para el mismo concierto (409)
+POST {{host}}/api/reservas
+Content-Type: application/json
+
+{
+  "conciertoId": 1,
+  "espectador": "Ane Etxeberria",
+  "fecha": "2026-12-02T11:35:00"
+}
+
+### 8. Buscar reservas por título (200, array con R002)
+GET {{host}}/api/reservas/Noche%20de%20Jazz
+
+### 9. Buscar reservas de un título inexistente (404)
+GET {{host}}/api/reservas/Concierto%20Inexistente
+
+### 10. Cancelar R001 (200, concierto 2 vuelve a entradasVendidas 0)
+PUT {{host}}/api/reservas/R001/cancelar
+
+### 11. Cancelar otra vez R001 (409)
+PUT {{host}}/api/reservas/R001/cancelar
+
+### 12. Borrar concierto con reserva activa (409)
+DELETE {{host}}/api/conciertos/1
+
+### 13. Borrar concierto sin reservas activas por ID (200)
+DELETE {{host}}/api/conciertos/4
+
+### 14. Borrar concierto por título (200)
+DELETE {{host}}/api/conciertos/titulo/Festival%20Suspendido
